@@ -18,6 +18,7 @@ import esbuild from 'esbuild';
 import { builtinModules as builtins } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
 import process from 'node:process';
+import { patchWebglFont } from './tools/webgl-font.mjs';
 
 const production = process.argv[2] === 'production';
 
@@ -96,6 +97,17 @@ export function assembleStyles() {
 
 assembleStyles();
 
+/* The WebGL glyph-atlas font fix: see tools/webgl-font.mjs. */
+const webglFontPlugin = {
+  name: 'xterm-webgl-font',
+  setup(build) {
+    build.onLoad({ filter: /@xterm[\\/]addon-webgl[\\/]lib[\\/]addon-webgl\.m?js$/ }, (args) => ({
+      contents: patchWebglFont(readFileSync(args.path, 'utf8')),
+      loader: 'js',
+    }));
+  },
+};
+
 const context = await esbuild.context({
   entryPoints: ['src/main.ts'],
   bundle: true,
@@ -108,6 +120,7 @@ const context = await esbuild.context({
   sourcemap: production ? false : 'inline',
   minify: production,
   loader: { '.py': 'text' },
+  plugins: [webglFontPlugin],
   external: [
     'obsidian',
     'electron',
