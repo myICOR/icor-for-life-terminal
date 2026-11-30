@@ -78,17 +78,25 @@ the problem on a clean install of the current release before reporting it.
 
 ## Licence
 
-MIT, see `LICENSE`. Install it, run it, read it, change it, sell it, ship it in
-your own product; keep the copyright and licence notice.
-Releases before 0.2.0 stay under the ICOR for Life
-Source-Available License (Code) v1.0 they were published with.
+Source available, not open source: this plugin is under the [PolyForm Shield License 1.0.0](LICENSE), held by Paperless Movement, S.L. (myICOR).
+
+In plain words:
+
+- **Use it for anything**: privately, at work, in your business, free of charge.
+- **Change it** for your own use, and share your changes with the people you help.
+- **Don't build a competing product or service on it**: no plugin, app, suite, course or coaching service, free or paid, that does what ICOR for Life or myICOR does. Coaching and setting up ICOR for Life for others is part of the myICOR membership.
+
+Versions released before 0.3.4 stay under the MIT License, as they were published. Releases before 0.2.0 keep the ICOR for Life Source-Available License (Code) v1.0 they were published with.
+
+Changes contributed from outside before 0.3.4 keep their MIT notice; see `NOTICE-mit.md`.
 
 The licence covers the code only. "ICOR", "ICOR for Life", "myICOR" and
 "Paperless Movement" are trademarks of Paperless Movement, S.L.; a fork needs
 its own plugin id and name. See `TRADEMARK.md`.
 
-Contributions are welcome as pull requests under the same MIT terms, with a
-DCO sign-off on every commit. See `CONTRIBUTING.md`.
+Contributions are welcome as pull requests under the same terms as the
+project, the PolyForm Shield License 1.0.0, with a DCO sign-off on every
+commit. See `CONTRIBUTING.md`.
 
 Bundled third-party components keep their own licences; see
 `THIRD-PARTY-NOTICES.md`.

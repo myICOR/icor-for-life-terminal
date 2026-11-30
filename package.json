@@ -1,9 +1,9 @@
 {
   "name": "icor-for-life-terminal",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "private": true,
   "description": "ICOR for Life - Terminal - a real terminal inside your vault.",
-  "license": "MIT",
+  "license": "PolyForm-Shield-1.0.0",
   "type": "module",
   "scripts": {
     "build": "node esbuild.config.mjs production",
