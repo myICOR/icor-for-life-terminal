@@ -1,6 +1,6 @@
 # Notice: parts under the MIT License
 
-Versions of this plugin released before 0.3.4 were published under the MIT License, and they stay under it. Changes contributed by people outside Paperless Movement, S.L. before 0.3.4 came in under the MIT License as well and are included in later versions under that license:
+Versions of this plugin released from 0.2.0 up to, but not including, 0.3.4 were published under the MIT License, and they stay under it; earlier versions keep the ICOR for Life Source-Available License (Code) v1.0 they were published with. Changes contributed by people outside Paperless Movement, S.L. before 0.3.4 came in under the MIT License as well and are included in later versions under that license:
 
 Copyright (c) the contributors credited in the release notes in docs/releases/
 
