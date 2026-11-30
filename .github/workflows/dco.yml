@@ -228,8 +228,9 @@ jobs:
             echo
             echo "That line is the whole of it. It is your word that the change is"
             echo "yours to give, whether you typed it or your AI team did, and that"
-            echo "it may go out under this plugin's MIT licence. Your AI team adds"
-            echo "the line for you; you never have to type it yourself."
+            echo "it may go out under this plugin's licence, the PolyForm Shield"
+            echo "License 1.0.0. Your AI team adds the line for you; you never"
+            echo "have to type it yourself."
             echo
             echo "The name can be the name you go by on GitHub, your own or a"
             echo "consistent nickname, as long as it is yours and not misleading."

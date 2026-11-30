@@ -1,17 +1,21 @@
 # Contributing
 
-Pull requests are welcome. Everything in this repository is under the MIT
-licence (see `LICENSE`), and every contribution is accepted under the same
-terms: what comes in is licensed exactly as what goes out. There is no
-contributor licence agreement to sign.
+Pull requests are welcome. This repository is under the PolyForm Shield
+License 1.0.0 (see `LICENSE`), held by Paperless Movement, S.L., and
+contributions come in under the same terms as the project, the PolyForm
+Shield License 1.0.0, with a DCO sign-off on every commit: what comes in
+is licensed exactly as what goes out. There is no contributor licence
+agreement to sign.
+Outside changes merged before this licence keep their MIT notice
+(see `NOTICE-mit.md`).
 
 ## Sign your commits
 
 Every commit needs a Developer Certificate of Origin sign-off
 (https://developercertificate.org, version 1.1): `git commit -s` adds the
 `Signed-off-by: Your Name <you@example.com>` line. The sign-off says you
-wrote the change, or have the right to submit it, under MIT. Pull requests
-with unsigned commits are not merged.
+wrote the change, or have the right to submit it, under the PolyForm
+Shield License 1.0.0. Pull requests with unsigned commits are not merged.
 
 The name in the sign-off is the name you go by on GitHub: a real name or a
 consistent pseudonym, as long as it is yours and not misleading. Anonymous
@@ -76,7 +80,7 @@ existing options, it should not be a fork. Start fresh with a new repository
 and your own code." So a project that diverges from this plugin ships under
 its own plugin id and its own name, never `icor-for-life-terminal` or
 "ICOR Terminal": the id is unique to this entry and its Owner, the
-name is covered by `TRADEMARK.md`, and the MIT licence grants you the code,
+name is covered by `TRADEMARK.md`, and the licence grants you the code,
 not the listing and not the name.
 
 ## Security
