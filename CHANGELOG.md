@@ -2,6 +2,15 @@
 
 All notable changes to ICOR Terminal. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-11-30
+
+- The README has a section on the ICOR for Life suite: what each plugin does, where to get it, and that they work best together.
+- The description starts with what you do with it, as the Obsidian Community directory asks.
+
+Nothing about how the plugin runs has changed.
+
+Needs Obsidian 1.7.2 or newer.
+
 ## [1.0.0] - 2026-11-30
 
 The first public release under the PolyForm Shield License 1.0.0 (see `LICENSE`).
