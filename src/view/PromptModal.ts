@@ -6,6 +6,7 @@
 import { Modal, Setting } from 'obsidian';
 import type { App } from 'obsidian';
 import { INK_PLUGIN_ATTR, INK_PLUGIN_NAME } from '../constants';
+import { ENTER_KEY, PRIMARY_CLASS, addKey } from './pane';
 
 export interface PromptSpec {
   title: string;
@@ -66,7 +67,11 @@ export class PromptModal extends Modal {
       });
       window.setTimeout(() => t.inputEl.focus(), 0);
     });
-    new Setting(this.contentEl).addButton((b) => b.setButtonText(this.spec.submit).setCta().onClick(commit));
+    /* Calm, with its key (INKLINER): Enter in the field does the same. */
+    new Setting(this.contentEl).addButton((b) => {
+      b.setButtonText(this.spec.submit).setClass(PRIMARY_CLASS).onClick(commit);
+      addKey(b.buttonEl, ENTER_KEY);
+    });
   }
 
   override onClose(): void {

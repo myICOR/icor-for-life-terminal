@@ -2,6 +2,10 @@
 
 All notable changes to ICOR Terminal. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - 2026-12-08
+
+- **The ICOR for Life 3.0 launch version.** Terminal is rebuilt for the ICOR kit and the INKLINERL design, and works with inline objects in every note and the Context sidebar across the suite. Nothing in your notes, settings or data changes.
+
 ## [1.0.1] - 2026-11-30
 
 - The README has a section on the ICOR for Life suite: what each plugin does, where to get it, and that they work best together.

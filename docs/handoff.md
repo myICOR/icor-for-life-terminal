@@ -1,6 +1,6 @@
-# The same-pane hand-off between ICOR for Life - Terminal and ICOR for Life - AI Chat
+# The same-pane hand-off between ICOR for Life - Terminal and ICOR Agents
 
-Stated once, here. The terminal side is implemented in this repo; the AI Chat
+Stated once, here. The terminal side is implemented in this repo; the ICOR Agents
 side conforms to this file. Public Obsidian API only: `leaf.setViewState`,
 `leaf.getViewState`, `workspace.getLeavesOfType`, `app.plugins.plugins`.
 
@@ -41,9 +41,9 @@ Rules the terminal applies when it reads that state:
 The pane also keeps `title` and `startedAt` in its state; they are the
 terminal's own and a hand-off does not set them.
 
-## 2. AI Chat -> Terminal: `Continue in terminal`
+## 2. ICOR Agents -> Terminal: `Continue in terminal`
 
-AI Chat, on the SAME leaf its chat view occupies:
+ICOR Agents, on the SAME leaf its chat view occupies:
 
 1. interrupts and disposes its `ChatSession` (the SDK writer must be gone
    before the CLI writer starts);
@@ -67,11 +67,11 @@ The terminal then runs `claude --resume <id>` in `cwd`, claims the id, shows a
 `Back to chat` header action while the CLI runs, and shows a `Back to chat`
 button in the exit row once the CLI has ended (exit code 0 or not).
 
-If the terminal plugin is not enabled, AI Chat's button reads
+If the terminal plugin is not enabled, ICOR Agents' button reads
 `Install ICOR for Life - Terminal` instead. The check is
 `app.plugins.plugins['icor-for-life-terminal']` being defined.
 
-## 3. Terminal -> AI Chat: `Back to chat`
+## 3. Terminal -> ICOR Agents: `Back to chat`
 
 The terminal, on its own leaf:
 
@@ -82,12 +82,12 @@ The terminal, on its own leaf:
    with `leaf.setViewState({ type: returnTo.type, active: true, state: returnTo.state })`.
 
 Never swapped while the process is alive. `returnTo.state` is passed through
-verbatim; the terminal does not read or change it. For AI Chat that state is
+verbatim; the terminal does not read or change it. For ICOR Agents that state is
 `{ resumeSessionId, provider: 'claude' }`, which `ChatView.setState` already
 accepts (0.8.0).
 
 The same swap is available as the command
-`Continue this Claude session in AI Chat` on the active terminal pane. It is
+`Continue this Claude session in ICOR Agents` on the active terminal pane. It is
 enabled when the pane has a `returnTo`, or when it is a `launch: 'claude'`
 pane opened on a known id (the terminal's own `Resume a Claude session by
 ID`); in the second case the target is derived as
@@ -106,7 +106,7 @@ follows one branch and orphans the other.
 
 - The terminal refuses to run `claude --resume <id>` while another terminal
   pane of this plugin holds that id (the first pane is revealed instead).
-- AI Chat refuses to resume an id a terminal pane holds. Two ways to ask:
+- ICOR Agents refuses to resume an id a terminal pane holds. Two ways to ask:
 
 ```ts
 // the exact, live check: true while a terminal pane has a live claude on that id
@@ -123,10 +123,10 @@ app.workspace
 `holdsSession` normalises the id (any case, or a pasted `claude --resume <id>`
 line) and returns `false` for anything that is not a session id. The hold
 is released the moment the CLI process ends, which is why `Back to chat`
-waits for the exit before it swaps: the leaf that arrives in AI Chat is
+waits for the exit before it swaps: the leaf that arrives in ICOR Agents is
 never holding the id it is asked to resume.
 
-## 5. What the AI Chat stream implements
+## 5. What the ICOR Agents stream implements
 
 1. `Continue in terminal`: interrupt + dispose the session, then the
    `setViewState` in section 2 on the same leaf; the install wording when the
@@ -139,9 +139,27 @@ never holding the id it is asked to resume.
 
 ## 6. Public API
 
-Three methods on the plugin instance,
-`app.plugins.plugins['icor-for-life-terminal']`, typed in `src/main.ts`.
-Everything else on the instance is internal and may change.
+Since 1.1.0 (the ICOR for Life 3.0 suite contract) other plugins call only
+`app.plugins.plugins['icor-for-life-terminal'].api`, typed in `src/api.ts`:
+
+```ts
+api.version: string
+api.newTerminal({ text?, cwd? }): Promise<boolean>
+api.holdsSession(sessionId: string): boolean
+```
+
+`api.newTerminal({ text?, cwd? })` opens a shell pane (the default profile,
+in `cwd` or the profile's folder). With `text`, it is `newTerminalWithText`
+below: the text is checked first, typed once the shell has drawn its first
+prompt, and never followed by an Enter. It resolves `false` when the text is
+refused, no pane opened, or the shell ended first; callers read anything
+but `false` as done. `api.holdsSession` is the method below. Callers
+feature-detect each method; ICOR Agents falls back to the clipboard.
+
+The three methods on the plugin instance below stay for ICOR Agents versions
+from before its 3.0 release; nothing new should call them, nor the
+`new-terminal` command id. Everything else on the instance is internal and
+may change.
 
 ```ts
 holdsSession(sessionId: string): boolean
@@ -160,7 +178,7 @@ for them (mode 2004; zsh, bash 5.1+ and fish do) and as plain bytes
 otherwise. **It never appends an Enter.** The line sits on the input line;
 the user reads it and presses Enter, or does not. That is the vault's rule
 (a runtime is started by the user, never by an agent), and it is what the
-AI Chat install offer needs: the vendor's one-line install lands in the
+ICOR Agents install offer needs: the vendor's one-line install lands in the
 pane and stops.
 
 Returns `false`, having sent nothing, when:

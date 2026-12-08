@@ -1,0 +1,17 @@
+{
+  "kit": "1.14.0",
+  "from": "icor-for-life-objects/kit",
+  "files": [
+    "index.ts",
+    "default-schema.ts",
+    "settings.ts",
+    "settings.css",
+    "daily.ts",
+    "nav.ts",
+    "context.ts",
+    "controls.ts",
+    "fresh.ts",
+    "avatar.ts",
+    "update-guard.ts"
+  ]
+}

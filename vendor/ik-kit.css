@@ -1,0 +1,409 @@
+/* INKLINE plugin kit, from icor-for-life-inkline src/68-kit.css (generated:
+   edit the source, run `npm run build`, then copy this file into the plugin). */
+/* ============================================================
+   THE PLUGIN KIT (2.2.0)
+
+   INKLINER's components for the ICOR for Life plugins: one way to
+   draw a button, a key, a chip, a segmented control, a field, a row,
+   a card, an action bar, an empty state, a skeleton, a meter and a
+   section head, instead of each plugin drawing its own. The theme
+   ships it, and build.mjs writes the same file to kit/ik-kit.css
+   for each plugin to bundle, so a plugin looks right under any
+   theme: every value reads an INKLINER token (--ik-*) and falls
+   back to Obsidian's own variable when the theme is not there.
+
+   A plugin puts data-ink-plugin on its view's root (the theme then
+   leaves its buttons and fields alone) and writes the markup:
+
+     <button class="ik-btn ik-btn--marker">Save <span class="ik-key">↵</span></button>
+     <div class="ik-seg"><button aria-pressed="true">Week</button><button>Day</button></div>
+     <div class="ik-row"><span class="ik-row__icon">…</span>
+       <span class="ik-row__main"><span class="ik-row__title">Name</span>
+       <span class="ik-row__sub">Where it lives</span></span>
+       <span class="ik-row__end">12</span></div>
+
+   The rules a plugin keeps: one .ik-btn--marker per view, nothing
+   else orange; selected is .is-sel or aria-pressed / aria-current,
+   a fill and never a border; sizes come from the scale (12, 13.5,
+   15, 22); colour comes from tokens, never a hex.
+   ============================================================ */
+
+/* ---------- buttons: one marker, everything else quiet ---------------- */
+/* Buttons, segments and fields double their class (.ik-btn.ik-btn): Obsidian's
+   own `button:not(.clickable-icon)` and `input[type=text]` outrank one class,
+   and painted over the kit inside a plugin's view. */
+.ik-btn.ik-btn {
+  --ik-btn-h: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-4-2, 8px);
+  height: var(--ik-btn-h);
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--ik-r-btn, 10px);
+  font-family: var(--ik-font-body, var(--font-interface)), sans-serif;
+  font-size: var(--ik-t-ui, 13.5px);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ik-text, var(--text-normal));
+  background: var(--ik-surface-2, var(--interactive-normal));
+  box-shadow: var(--ik-edge, 0 0 transparent), 0 0 0 1px var(--ik-border, var(--background-modifier-border));
+  cursor: var(--cursor, pointer);
+  transition: background-color var(--ik-quick, 140ms ease), box-shadow var(--ik-quick, 140ms ease), transform 120ms ease;
+}
+.ik-btn.ik-btn:hover { background: var(--ik-surface-3, var(--interactive-hover)); }
+.ik-btn.ik-btn:active { transform: translateY(1px) scale(0.985); }
+.ik-btn.ik-btn:disabled, .ik-btn.ik-btn[aria-disabled="true"] { opacity: 0.45; cursor: default; transform: none; }
+.ik-btn.ik-btn--sm { --ik-btn-h: 28px; padding: 0 10px; border-radius: var(--ik-r-row, 8px); font-size: var(--ik-t-meta, 12px); }
+.ik-btn.ik-btn--ghost { background: transparent; box-shadow: none; color: var(--ik-text-2, var(--text-muted)); }
+.ik-btn.ik-btn--ghost:hover { background: var(--ik-fill, var(--background-modifier-hover)); color: var(--ik-text, var(--text-normal)); }
+.ik-btn.ik-btn--solid { background: var(--ik-solid, var(--text-normal)); color: var(--ik-on-solid, var(--background-primary)); box-shadow: none; }
+.ik-btn.ik-btn--solid:hover { background: var(--ik-solid, var(--text-normal)); opacity: 0.9; }
+/* the marker: the one thing to do in the view, resting on its deeper orange */
+.ik-btn.ik-btn--marker {
+  background: var(--ik-marker, var(--interactive-accent));
+  color: var(--ik-on-marker, var(--text-on-accent));
+  font-weight: 600;
+  box-shadow: 0 2px 0 var(--ik-marker-deep, var(--interactive-accent-hover)), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.ik-btn.ik-btn--marker:hover { background: var(--ik-marker, var(--interactive-accent-hover)); filter: brightness(1.06); }
+.ik-btn.ik-btn--marker:active { transform: translateY(2px); box-shadow: 0 0 0 transparent, inset 0 1px 2px rgba(9, 10, 12, 0.25); }
+.ik-btn.ik-btn .ik-key { background: color-mix(in srgb, currentColor 12%, transparent); color: inherit; box-shadow: none; opacity: 0.85; }
+
+.ik-icon-btn.ik-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ik-r-row, 8px);
+  color: var(--ik-text-2, var(--icon-color));
+  background: transparent;
+  box-shadow: none;
+  cursor: var(--cursor, pointer);
+  transition: background-color var(--ik-quick, 140ms ease), color var(--ik-quick, 140ms ease);
+}
+.ik-icon-btn.ik-icon-btn:hover { background: var(--ik-fill, var(--background-modifier-hover)); color: var(--ik-text, var(--icon-color-hover)); }
+.ik-icon-btn.ik-icon-btn.is-sel, .ik-icon-btn.ik-icon-btn[aria-pressed="true"] { background: var(--ik-fill-2, var(--background-modifier-active-hover)); color: var(--ik-text, var(--text-normal)); }
+.ik-icon-btn.ik-icon-btn svg { width: 16px; height: 16px; stroke-width: 1.5; }
+
+/* ---------- keys: every primary action shows its key ------------------- */
+.ik-keys { display: inline-flex; align-items: center; gap: 3px; }
+.ik-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--ik-r-key, 5px);
+  font-family: var(--ik-font-body, var(--font-interface)), sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ik-text-2, var(--text-muted));
+  background: var(--ik-fill, var(--background-modifier-hover));
+  box-shadow: inset 0 -1px 0 var(--ik-border-2, var(--background-modifier-border)), inset 0 0 0 0.5px var(--ik-border, var(--background-modifier-border));
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- chips, dots and status ------------------------------------- */
+.ik-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2-3, 6px);
+  height: 22px;
+  padding: 0 var(--size-4-2, 8px);
+  border-radius: var(--ik-r-chip, 6px);
+  font-family: var(--ik-font-body, var(--font-interface)), sans-serif;
+  font-size: var(--ik-t-meta, 12px);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ik-text-2, var(--text-muted));
+  background: var(--ik-fill, var(--background-modifier-hover));
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+/* a place chip: set --place (and --place-text for small text) to a stage's light */
+.ik-chip--place { color: var(--place-text, var(--place, var(--ik-text, var(--text-normal)))); background: color-mix(in srgb, var(--place, var(--ik-text, var(--text-normal))) 14%, transparent); }
+.ik-chip--good { color: var(--ik-good, var(--text-success)); background: color-mix(in srgb, var(--ik-good, var(--text-success)) 14%, transparent); }
+.ik-chip--bad { color: var(--ik-bad, var(--text-error)); background: color-mix(in srgb, var(--ik-bad, var(--text-error)) 14%, transparent); }
+.ik-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+
+/* ---------- segmented control (INKLINERL, plugin kit 2.2.0) -----------
+   One control for 2 to 4 views or filters (ICOR-70, 5 Dec 2026: "tabs
+   like this are not properly INKLINERL designed yet"). Our own look, not a
+   reference product's (rule 21): a hairline track, the chosen segment a flat
+   soft fill (no raised shadow, rule 18), the words in the text colour, the
+   others in text-2. 32 px under a mouse, 44 px on touch (rule 11). Keys are
+   quiet: in the segment's tooltip and aria-keyshortcuts, never a digit glued
+   to its label (rule 10). Icon-only segments (.ik-seg--icons or
+   .ik-seg__opt--icon) are square, named by aria-label. The ICOR kit's
+   segmentedControl() draws the markup, with roving focus and arrow keys:
+     <div class="ik-seg" role="tablist|radiogroup" aria-labelledby="(a hidden label inside)">
+       <button class="ik-seg__opt" role="tab" aria-selected="true" tabindex="0">
+         <span class="ik-seg__icon">svg</span><span class="ik-seg__label">Week</span>
+         <span class="ik-seg__count">12</span></button> … </div>
+   Older markup (aria-pressed, .is-sel, aria-current) draws the same. */
+.ik-seg.ik-seg {
+  --ik-seg-h: 32px;
+  --ik-seg-pad: 2px;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: var(--ik-seg-pad);
+  height: var(--ik-seg-h);
+  padding: var(--ik-seg-pad);
+  border-radius: var(--ik-r-btn, 10px);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ik-border, var(--background-modifier-border));
+  max-width: 100%;
+}
+/* too many words for the width: it scrolls sideways, never up or down, and the
+   keyboard ring sits inside the segment so the track never clips it */
+.ik-seg.ik-seg.ik-seg--scroll { overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; }
+.ik-seg.ik-seg.ik-seg--scroll::-webkit-scrollbar { display: none; }
+.ik-seg.ik-seg.ik-seg--scroll > :focus-visible { outline-offset: -2px; }
+.ik-seg.ik-seg > button, .ik-seg.ik-seg > a, .ik-seg.ik-seg > [role="tab"], .ik-seg.ik-seg > [role="radio"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: var(--size-2-3, 6px);
+  height: calc(var(--ik-seg-h) - 2 * var(--ik-seg-pad));
+  min-width: calc(var(--ik-seg-h) - 2 * var(--ik-seg-pad));
+  margin: 0;
+  padding: 0 var(--size-4-3, 12px);
+  border: 0;
+  border-radius: var(--ik-r-row, 8px);
+  font-family: var(--ik-font-body, var(--font-interface)), sans-serif;
+  font-size: var(--ik-t-ui, 13.5px);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ik-text-2, var(--text-muted));
+  background: transparent;
+  box-shadow: none;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: var(--cursor, pointer);
+  transition: background-color var(--ik-quick, 140ms ease), color var(--ik-quick, 140ms ease);
+}
+.ik-seg.ik-seg > :hover { color: var(--ik-text, var(--text-normal)); background: var(--ik-fill, var(--background-modifier-hover)); }
+.ik-seg.ik-seg > [aria-pressed="true"], .ik-seg.ik-seg > [aria-selected="true"], .ik-seg.ik-seg > [aria-checked="true"], .ik-seg.ik-seg > [aria-current]:not([aria-current="false"]), .ik-seg.ik-seg > .is-sel {
+  color: var(--ik-text, var(--text-normal));
+  background: var(--ik-fill-2, var(--background-modifier-active-hover));
+  box-shadow: none;
+}
+.ik-seg.ik-seg > [aria-disabled="true"], .ik-seg.ik-seg > :disabled { opacity: 0.45; cursor: default; background: transparent; }
+.ik-seg__icon { display: inline-flex; flex: none; color: inherit; }
+.ik-seg__icon svg { width: var(--icon-s, 16px); height: var(--icon-s, 16px); stroke-width: var(--icon-s-stroke-width, 1.75px); }
+.ik-seg__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ik-seg__count { font-size: var(--ik-t-meta, 12px); font-weight: 400; font-variant-numeric: tabular-nums; color: var(--ik-text-3, var(--text-faint)); }
+.ik-seg.ik-seg > [aria-selected="true"] .ik-seg__count, .ik-seg.ik-seg > [aria-checked="true"] .ik-seg__count, .ik-seg.ik-seg > [aria-pressed="true"] .ik-seg__count { color: var(--ik-text-2, var(--text-muted)); }
+/* icon-only: a square segment; the name is its aria-label (Obsidian shows it on hover) */
+.ik-seg.ik-seg > .ik-seg__opt--icon, .ik-seg.ik-seg.ik-seg--icons > * { padding: 0; width: calc(var(--ik-seg-h) - 2 * var(--ik-seg-pad)); }
+.ik-seg__opt--icon .ik-seg__label, .ik-seg--icons .ik-seg__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* the small one, for a 28 px bar inside a panel head */
+.ik-seg.ik-seg.ik-seg--sm { --ik-seg-h: 28px; }
+.ik-seg.ik-seg.ik-seg--sm > * { padding: 0 var(--size-4-2, 8px); font-size: var(--ik-t-meta, 12px); border-radius: var(--ik-r-chip, 6px); }
+.ik-seg.ik-seg.ik-seg--sm.ik-seg--icons > *, .ik-seg.ik-seg.ik-seg--sm > .ik-seg__opt--icon { padding: 0; }
+/* a whole-width bar (a sidebar's head): the segments share the width */
+.ik-seg.ik-seg.ik-seg--fill { display: flex; width: 100%; }
+.ik-seg.ik-seg.ik-seg--fill > * { flex: 1 1 0; min-width: 0; }
+/* touch: 44 px, the segments 40 px (rule 11); any-pointer, so a touchscreen laptop qualifies too */
+@media (any-pointer: coarse) {
+  .ik-seg.ik-seg, .ik-seg.ik-seg.ik-seg--sm { --ik-seg-h: var(--ik-touch, 44px); }
+}
+body.is-mobile .ik-seg.ik-seg, body.is-mobile .ik-seg.ik-seg.ik-seg--sm { --ik-seg-h: var(--ik-touch, 44px); }
+
+/* ---------- work states (INKLINERL, rules 21-22) ----------------------
+   The glyphs are the ICOR kit's statusGlyph() (status-glyphs.js's seven):
+   the shape says the state, only done has a colour (green). A stage colour
+   never marks a state. */
+.ik-status { width: 14px; height: 14px; flex: none; color: var(--ik-state-open, var(--ik-text-2, var(--text-muted))); }
+.ik-status--captured { color: var(--ik-state-captured, var(--ik-text-2, var(--text-muted))); }
+.ik-status--started { color: var(--ik-state-started, var(--ik-text, var(--text-normal))); }
+.ik-status--done { color: var(--ik-state-done, var(--ik-positive, var(--color-green))); }
+.ik-status--logged { color: var(--ik-state-logged, var(--ik-text-3, var(--text-faint))); }
+.ik-status--paused, .ik-status--waiting { color: var(--ik-state-paused, var(--ik-text-3, var(--text-faint))); }
+.ik-status--dropped { color: var(--ik-state-dropped, var(--ik-text-3, var(--text-faint))); }
+.ik-overdue { color: var(--ik-state-overdue-text, var(--text-warning)); font-size: var(--ik-t-meta, 12px); }
+
+/* ---------- fields: a well; focus is a strong neutral edge ------------- */
+.ik-field.ik-field {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2, 8px);
+  height: 36px;
+  padding: 0 var(--size-4-3, 12px);
+  border-radius: var(--ik-r-btn, 10px);
+  background: var(--ik-fill, var(--background-modifier-form-field));
+  box-shadow: inset 0 0 0 1px var(--ik-border, var(--background-modifier-border));
+  color: var(--ik-text-2, var(--text-muted));
+  transition: box-shadow var(--ik-quick, 140ms ease);
+}
+.ik-field.ik-field:focus-within { box-shadow: inset 0 0 0 1px var(--ik-border-2, var(--background-modifier-border-focus)), 0 0 0 3px var(--ik-fill, transparent); }
+.ik-field.ik-field > input, .ik-field.ik-field > select {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  outline: none;
+  color: var(--ik-text, var(--text-normal));
+  font-family: var(--ik-font-body, var(--font-interface)), sans-serif;
+  font-size: var(--ik-t-ui, 13.5px);
+  font-weight: 400;
+  line-height: 1;
+}
+.ik-field.ik-field > input::placeholder { color: var(--ik-text-3, var(--text-faint)); }
+.ik-field.ik-field svg { width: 16px; height: 16px; flex: none; stroke-width: 1.5; }
+.ik-textarea.ik-textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: var(--size-4-3, 12px) 14px;
+  border: 0;
+  border-radius: var(--ik-r-btn, 10px);
+  background: var(--ik-fill, var(--background-modifier-form-field));
+  box-shadow: inset 0 0 0 1px var(--ik-border, var(--background-modifier-border));
+  color: var(--ik-text, var(--text-normal));
+  font-family: var(--ik-font-body, var(--font-interface)), sans-serif;
+  font-size: var(--ik-t-read, 15px);
+  font-weight: 400;
+  line-height: 1.55;
+  outline: none;
+}
+.ik-textarea.ik-textarea:focus { box-shadow: inset 0 0 0 1px var(--ik-border-2, var(--background-modifier-border-focus)); }
+
+/* ---------- rows: icon, title, a second line, accessories at the end --- */
+.ik-row {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-3, 12px);
+  min-height: var(--ik-row, 40px);
+  padding: 0 10px;
+  border-radius: var(--ik-r-row, 8px);
+  color: var(--ik-text, var(--text-normal));
+  font-family: var(--ik-font-body, var(--font-interface)), sans-serif;
+  font-size: var(--ik-t-ui, 13.5px);
+  font-weight: 400;
+  line-height: 1.3;
+  transition: background-color var(--ik-quick, 140ms ease);
+}
+.ik-row--tall { min-height: var(--ik-row-tall, 56px); }
+.ik-row--dense { min-height: 32px; gap: var(--size-4-2, 8px); }
+.ik-row:is(a, button, [tabindex]):hover, .ik-row.is-clickable:hover { background: var(--ik-fill, var(--background-modifier-hover)); cursor: var(--cursor, pointer); }
+.ik-row.is-sel, .ik-row[aria-selected="true"], .ik-row[aria-current] { background: var(--ik-fill-2, var(--background-modifier-active-hover)); box-shadow: var(--ik-edge, 0 0 transparent); }
+.ik-row__icon { display: grid; place-items: center; width: 20px; height: 20px; flex: none; color: var(--ik-text-2, var(--icon-color)); }
+.ik-row__icon svg { width: 16px; height: 16px; stroke-width: 1.5; }
+.ik-row__main { display: flex; flex-direction: column; gap: var(--size-2-1, 2px); min-width: 0; flex: 1; }
+.ik-row__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ik-row__sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--ik-t-meta, 12px); color: var(--ik-text-2, var(--text-muted)); }
+.ik-row__end { display: flex; align-items: center; gap: var(--size-4-2, 8px); flex: none; margin-left: auto; font-size: var(--ik-t-meta, 12px); color: var(--ik-text-2, var(--text-muted)); font-variant-numeric: tabular-nums; }
+
+/* ---------- surfaces: a card, a panel, a float ------------------------- */
+.ik-card {
+  border-radius: var(--ik-r-card, 14px);
+  background: var(--ik-surface, var(--background-primary-alt));
+  box-shadow: var(--ik-edge, 0 0 transparent), 0 0 0 1px var(--ik-border, var(--background-modifier-border));
+  transition: background-color var(--ik-quick, 140ms ease), box-shadow var(--ik-quick, 140ms ease);
+}
+.ik-card.is-clickable:hover, a.ik-card:hover, button.ik-card:hover { background: var(--ik-surface-2, var(--background-secondary-alt)); box-shadow: var(--ik-edge, 0 0 transparent), 0 0 0 1px var(--ik-border-2, var(--background-modifier-border-hover)); cursor: var(--cursor, pointer); }
+.ik-panel {
+  border-radius: var(--ik-r-panel, 18px);
+  background: var(--ik-surface, var(--background-primary-alt));
+  /* in the flow, so flat (2.4.1, INKLINERL rule 18: a soft shadow only on what floats): the lit top edge and one ring */
+  box-shadow: var(--ik-edge, 0 0 transparent), 0 0 0 1px var(--ik-border, var(--background-modifier-border));
+}
+.ik-float {
+  border-radius: var(--ik-r-card, 14px);
+  background: var(--ik-float-bg, var(--background-secondary));
+  box-shadow: var(--ik-float, var(--shadow-l));
+}
+
+/* ---------- heads and meta --------------------------------------------- */
+.ik-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--size-4-3, 12px);
+  margin: 0 0 var(--size-4-2, 8px);
+  font-family: var(--ik-font-body, var(--font-interface)), sans-serif;
+  font-size: var(--ik-t-section, 13px);
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--ik-text, var(--text-normal));
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ik-section-head > :last-child:not(:first-child) { font-weight: 500; font-size: var(--ik-t-meta, 12px); color: var(--ik-text-2, var(--text-muted)); font-variant-numeric: tabular-nums; }
+.ik-title { margin: 0; font-family: var(--ik-font-display, var(--font-interface)), sans-serif; font-size: var(--ik-t-title, 22px); font-weight: 600; line-height: 28px; letter-spacing: -0.02em; color: var(--ik-text, var(--text-normal)); }
+.ik-meta { font-family: var(--ik-font-body, var(--font-interface)), sans-serif; font-size: var(--ik-t-meta, 12px); font-weight: 400; line-height: 16px; color: var(--ik-text-2, var(--text-muted)); font-variant-numeric: tabular-nums; }
+.ik-num { font-variant-numeric: tabular-nums; }
+
+/* ---------- the action bar: status left, the main action and its key right */
+.ik-actionbar {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-3, 12px);
+  min-height: var(--ik-bar, 44px);
+  padding: 0 10px 0 var(--size-4-4, 16px);
+  border-top: 1px solid var(--ik-border, var(--background-modifier-border));
+  font-size: var(--ik-t-meta, 12px);
+  color: var(--ik-text-2, var(--text-muted));
+}
+.ik-actionbar > .ik-actionbar__end { margin-left: auto; display: flex; align-items: center; gap: var(--size-4-2, 8px); }
+
+/* ---------- empty, loading, progress ----------------------------------- */
+.ik-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-2-3, 6px);
+  padding: 40px var(--size-4-5, 20px);
+  text-align: center;
+  color: var(--ik-text-2, var(--text-muted));
+  font-family: var(--ik-font-body, var(--font-interface)), sans-serif;
+  font-size: var(--ik-t-ui, 13.5px);
+  font-weight: 400;
+  line-height: 1.45;
+}
+.ik-empty__icon { color: var(--ik-text-3, var(--text-faint)); margin-bottom: var(--size-4-1, 4px); }
+.ik-empty__icon svg { width: 20px; height: 20px; stroke-width: 1.5; }
+.ik-empty__title { font-weight: 600; color: var(--ik-text, var(--text-normal)); }
+.ik-empty .ik-btn.ik-btn { margin-top: 10px; }
+
+/* a skeleton in the shape of what loads: rows, a card, a line of text */
+.ik-skel {
+  border-radius: var(--ik-r-row, 8px);
+  background: linear-gradient(90deg, var(--ik-fill, var(--background-modifier-hover)) 0%, var(--ik-fill-2, var(--background-modifier-active-hover)) 50%, var(--ik-fill, var(--background-modifier-hover)) 100%) 0 0 / 200% 100%;
+  animation: ik-skel 1.4s ease-in-out infinite;
+}
+.ik-skel--row { height: var(--ik-row, 40px); }
+.ik-skel--line { height: 12px; border-radius: 4px; }
+.ik-skel--card { height: 120px; border-radius: var(--ik-r-card, 14px); }
+@keyframes ik-skel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* a meter: progress drawn in the place's light (set --place) */
+.ik-meter { position: relative; height: 4px; border-radius: 4px; background: var(--ik-fill-2, var(--background-modifier-border)); overflow: hidden; }
+.ik-meter > i { position: absolute; inset: 0 auto 0 0; width: var(--v, 0%); border-radius: inherit; background: var(--place, var(--ik-text, var(--text-normal))); transition: width 420ms cubic-bezier(0.2, 0.9, 0.25, 1); }
+
+/* ---------- focus: the keyboard ring, neutral (2.3.1) ------------------
+   INKLINER: the marker is never an outline on focus. The ring is the
+   room's text at 70% (--ik-focus); without the theme, Obsidian's own
+   focus colour. */
+:is(.ik-btn.ik-btn, .ik-icon-btn.ik-icon-btn, .ik-seg.ik-seg > *, .ik-row, .ik-card, .ik-chip):focus-visible {
+  outline: 1.5px solid var(--ik-focus, var(--background-modifier-border-focus));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-skel { animation: none; }
+  .ik-btn.ik-btn, .ik-btn.ik-btn--marker { transition: none; }
+  .ik-btn.ik-btn:active, .ik-btn.ik-btn--marker:active { transform: none; }
+}

@@ -32,6 +32,16 @@ export function button(parent: HTMLElement, spec: ButtonSpec, icon?: IconSetter)
   return b;
 }
 
+/* INKLINER (2 Dec 2026): a primary action is a calm button that shows its
+   key, never a filled marker. The chip is drawn for the eye; the button's
+   label stays its accessible name. */
+export const PRIMARY_CLASS = 'ict-btn-primary';
+export const ENTER_KEY = '↵';
+
+export function addKey(b: HTMLElement, key: string): HTMLElement {
+  return b.createEl('kbd', { cls: 'ict-key', text: key, attr: { 'aria-hidden': 'true' } });
+}
+
 export interface SearchBar {
   el: HTMLElement;
   input: HTMLInputElement;
@@ -100,8 +110,10 @@ export interface ExitRow {
   back: HTMLButtonElement;
   show(state: ExitState): void;
   hide(): void;
-  /** Shows `Back to chat` (or whatever label) as the marker action, or hides it again. */
+  /** Shows `Back to chat` (or whatever label) as the primary action, or hides it again. */
   setBack(label: string | null): void;
+  /** The one primary action: the way back when there is one, else Restart. */
+  primary(): HTMLButtonElement;
 }
 
 /** The kicker line: what happened, in the numbers the process reported. */
@@ -132,12 +144,13 @@ export function buildExitRow(parent: HTMLElement, icon?: IconSetter): ExitRow {
   const actions = el.createDiv({ cls: 'ict-exit-actions' });
   const back = button(actions, { label: 'Back to chat' });
   back.hidden = true;
-  const restart = button(actions, { label: 'Restart', cls: 'ict-btn-marker' });
+  const restart = button(actions, { label: 'Restart', cls: PRIMARY_CLASS });
   if (icon) {
     restart.setText('');
     icon(restart, 'rotate-ccw');
     restart.createSpan({ text: 'Restart' });
   }
+  addKey(restart, ENTER_KEY);
   const close = button(actions, { label: 'Close pane' });
   return {
     el,
@@ -148,17 +161,22 @@ export function buildExitRow(parent: HTMLElement, icon?: IconSetter): ExitRow {
     close,
     back,
     setBack(label) {
-      /* One marker action per row: the way back when there is one, else Restart. */
+      /* One primary action per row: the way back when there is one, else
+         Restart. Only the primary shows its key. */
       back.hidden = label === null;
       if (label !== null) {
         back.setText('');
         if (icon) icon(back, 'message-square');
         back.createSpan({ text: label });
+        addKey(back, ENTER_KEY);
         back.setAttr('aria-label', label);
         back.title = label;
       }
-      back.toggleClass('ict-btn-marker', label !== null);
-      restart.toggleClass('ict-btn-marker', label === null);
+      back.toggleClass(PRIMARY_CLASS, label !== null);
+      restart.toggleClass(PRIMARY_CLASS, label === null);
+    },
+    primary() {
+      return back.hidden ? restart : back;
     },
     show(state) {
       kicker.setText(exitKicker(state));
