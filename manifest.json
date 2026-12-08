@@ -1,10 +1,10 @@
 {
   "id": "icor-for-life-terminal",
   "name": "ICOR Terminal",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "minAppVersion": "1.7.2",
-  "description": "Run a real terminal inside your vault: your login shell in a tab or a split, keyboard capture that still lets the command palette through, and a one-command launcher for Claude Code in the vault folder. Part of the ICOR for Life suite.",
-  "author": "myICOR",
+  "description": "Run a real terminal inside your vault, your login shell in a tab or a split, with a one-command launcher for Claude Code in the vault folder. Part of the ICOR for Life suite. Works best with the free ICOR for Life folder from myicor.com.",
+  "author": "Paperless Movement S.L.",
   "isDesktopOnly": true,
   "authorUrl": "https://myicor.com"
 }

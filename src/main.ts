@@ -21,6 +21,14 @@ import { PromptModal } from './view/PromptModal';
 import { TerminalView } from './view/TerminalView';
 import type { LaunchKind } from './view/TerminalView';
 import { textRefusal } from './view/typed';
+import { makeApi } from './api';
+import { updateGuard, type BreakingChange, type UpdateGuard } from './icor-kit';
+import type { TerminalApi } from './api';
+
+/** Breaking changes, oldest first (ICOR kit 1.12.0, the update guard): each says what changes in plain words, names the
+ *  files its migration touches (only those are backed up) and migrates only after the person's Continue. Empty: no
+ *  release has broken anything yet. */
+export const BREAKING_CHANGES: BreakingChange[] = [];
 
 const RIBBON_MENU_CLASS = 'ict-menu';
 const RIBBON_TOOLTIP = 'Terminal';
@@ -59,11 +67,20 @@ function isExecutable(path: string): boolean {
 }
 
 export default class TerminalPlugin extends Plugin {
+  /** the update guard (kit 1.12.0): while it is `waiting`, keep the old behaviour and never write the new format */
+  guard!: UpdateGuard;
   override settings: TerminalSettings = DEFAULT_SETTINGS;
   readonly held = new HeldSessions();
   private readonly views: TerminalView[] = [];
   /** The pane whose terminal last took keyboard focus; what `typeText` targets when no leaf is named. */
   private lastFocused: TerminalView | null = null;
+  /** For the other ICOR for Life plugins: src/api.ts. The only surface they should call. */
+  readonly api: TerminalApi = makeApi({
+    version: this.manifest.version,
+    open: async (cwd) => (await this.openTerminal({ launch: 'shell', cwd })) !== null,
+    openWithText: (text, cwd) => this.newTerminalWithText(text, cwd),
+    holdsSession: (id) => this.holdsSession(id),
+  });
 
   get vaultPath(): string {
     const adapter = this.app.vault.adapter;
@@ -71,11 +88,15 @@ export default class TerminalPlugin extends Plugin {
   }
 
   override async onload(): Promise<void> {
+    // 1.3.0: the update guard (kit 1.12.0), first: a breaking update tells what changes, backs up and waits for an OK
+    // before it touches a note.
+    this.guard = updateGuard(this, { changes: BREAKING_CHANGES, views: [VIEW_TYPE_TERMINAL] });
+    await this.guard.check();
     await this.loadSettings();
     this.registerView(VIEW_TYPE_TERMINAL, (leaf) => new TerminalView(leaf, this));
     this.addSettingTab(new TerminalSettingsTab(this.app, this));
 
-    /* The one entry point is Obsidian's own ribbon (Tom, 2026-11-23): a member
+    /* The one entry point is Obsidian's own ribbon (feedback, 2026-11-23): a member
        reorders or hides it in Settings, Appearance, Ribbon menu like any other
        plugin's icon. Obsidian removes it on unload. */
     this.addRibbonIcon(TERMINAL_ICON, RIBBON_TOOLTIP, (evt) => {
@@ -113,7 +134,7 @@ export default class TerminalPlugin extends Plugin {
     this.addTerminalCommand('restart-terminal', 'Restart the shell in this terminal', (v) => v.restart());
     this.addCommand({
       id: 'continue-in-chat',
-      name: 'Continue this Claude session in AI Chat',
+      name: 'Continue this Claude session in ICOR Agents',
       checkCallback: (checking) => {
         const view = this.activeTerminal();
         if (!view?.canContinueInChat()) return false;
@@ -183,9 +204,10 @@ export default class TerminalPlugin extends Plugin {
   }
 
   /**
+   * Kept for ICOR Agents before its 3.0 release; new callers use `api.holdsSession`.
    * Public, for the other side of the hand-off (docs/handoff.md): true while
    * a terminal pane of this plugin has a live `claude --resume <id>` on that
-   * id. AI Chat asks before it resumes; a false here is the go-ahead.
+   * id. ICOR Agents asks before it resumes; a false here is the go-ahead.
    * `app.plugins.plugins['icor-for-life-terminal']?.holdsSession(id)`.
    */
   holdsSession(sessionId: string): boolean {
@@ -219,6 +241,7 @@ export default class TerminalPlugin extends Plugin {
   }
 
   /**
+   * Kept for ICOR Agents before its 3.0 release; new callers use `api.newTerminal({ text, cwd })`.
    * Public (docs/handoff.md, Public API): opens a shell pane (the default
    * profile, in `cwd` or the profile's folder) and types `text` once the
    * shell has drawn its first prompt. Same rules and the same "never Enter"

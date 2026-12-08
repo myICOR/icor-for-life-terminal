@@ -519,7 +519,12 @@ export class TerminalView extends ItemView {
       pty.onExit((exit) => {
         this.releaseHeld();
         refs.exit.setBack(this.returnTarget() ? BACK_LABEL : null);
+        /* Was the member in this pane? Then the primary action takes the
+           focus, so the Enter its key chip shows runs it (INKLINER). A pane
+           in the background never steals the focus. */
+        const here = refs.root.contains(refs.root.doc.activeElement);
         refs.exit.show({ code: exit.code, signal: exit.signal, ready: exit.ready, detail: exit.stderr });
+        if (here) refs.exit.primary().focus();
         this.scheduleFit();
       }),
     );
@@ -634,7 +639,7 @@ export class TerminalView extends ItemView {
   /**
    * Where `Back to chat` goes. The target handed over with the state wins;
    * a Claude pane opened on a known id without one (the terminal's own
-   * `Resume a Claude session by ID`) can still continue in AI Chat, so the
+   * `Resume a Claude session by ID`) can still continue in ICOR Agents, so the
    * target is derived from the id. A fresh `claude` with no id yet has
    * nowhere to go: the id is only printed when the CLI exits.
    */
@@ -673,7 +678,7 @@ export class TerminalView extends ItemView {
     const target = this.returnTarget();
     if (!target || this.swapping) return;
     if (!this.viewTypeKnown(target.type)) {
-      const what = target.type === CHAT_VIEW_TYPE ? `ICOR AI Chat (${CHAT_PLUGIN_ID}) is not enabled` : `no view of type ${target.type} is registered`;
+      const what = target.type === CHAT_VIEW_TYPE ? `ICOR Agents (${CHAT_PLUGIN_ID}) is not enabled` : `no view of type ${target.type} is registered`;
       new Notice(`Terminal: cannot go back, ${what}.`);
       return;
     }

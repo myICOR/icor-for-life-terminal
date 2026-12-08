@@ -3,7 +3,7 @@
  * a space. Chromium 150 (Obsidian 1.15.1, Electron 43) rejects a canvas font
  * string with leading whitespace and keeps its default, 10px sans-serif: every
  * glyph was drawn tiny in a full-size cell, which reads as letters spaced far
- * apart (Tom, 2026-11-28, Claude Code in the terminal). Italic glyphs, whose
+ * apart (feedback, 2026-11-28, Claude Code in the terminal). Italic glyphs, whose
  * string starts with "italic", were fine, and so was the DOM renderer.
  *
  * The fix trims that one string. It is applied here, to the addon's source as

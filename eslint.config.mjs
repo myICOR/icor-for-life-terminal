@@ -23,15 +23,15 @@ export default defineConfig([
     plugins: { obsidianmd },
     rules: {
       'obsidianmd/ui/sentence-case': ['warn', {
-        brands: ['Claude Code', 'Claude', 'AI Chat', 'ICOR', 'Obsidian', 'Windows Terminal', 'Python'],
+        brands: ['Claude Code', 'Claude', 'ICOR Agents', 'ICOR', 'Obsidian', 'Windows Terminal', 'Python'],
         acronyms: ['PATH', 'CLI', 'PTY', 'ID', 'WebGL', 'DOM'],
       }],
     },
   },
   {
-    /* The settings tab implements the 1.13 declarative API and keeps
-       `display()` ON PURPOSE as the fallback for Obsidian below 1.13 (the
-       floor is 1.7.2), which is the case its deprecation notice carves out.
+    /* The settings tab is the ICOR kit's page, which every ICOR plugin draws
+       in `display()` (a tab that declares definitions is drawn from them and
+       never calls display()); the floor is 1.7.2, below the declarative API.
        Inline disables are forbidden by the recommended config, so the
        exemption lives here, scoped to the one file. */
     files: ['src/settings/SettingsTab.ts'],

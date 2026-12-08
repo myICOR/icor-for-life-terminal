@@ -8,8 +8,13 @@
  *      ride a directory release (main.js, manifest.json, styles.css and
  *      nothing else).
  *   2. styles.css is ASSEMBLED, not hand-written: xterm's own stylesheet
- *      (MIT, verbatim, with its licence header) followed by this plugin's
- *      terminal.css. Obsidian loads exactly one stylesheet per plugin, so the
+ *      (MIT, verbatim, with its licence header), INKLINE's plugin kit
+ *      (vendor/ik-kit.css, copied from icor-for-life-inkline kit/ik-kit.css),
+ *      the ICOR kit's settings page (src/icor-kit/settings.css, copied by ICOR
+ *      Objects' kit/sync.mjs, which also copies vendor/ik-kit.css), then this
+ *      plugin's terminal.css. The kits come before
+ *      the plugin's own section, so the plugin never needs ICOR Objects on for
+ *      its settings page to look right. Obsidian loads exactly one stylesheet per plugin, so the
  *      upstream css has to live in it, and copying it by hand is how an
  *      upstream fix gets missed. The assembled file is committed because it is
  *      a release asset.
@@ -77,15 +82,24 @@ export function transformUpstreamCss(css) {
 
 export function assembleStyles() {
   const xterm = transformUpstreamCss(readFileSync('node_modules/@xterm/xterm/css/xterm.css', 'utf8'));
+  const kit = readFileSync('vendor/ik-kit.css', 'utf8');
+  const settings = readFileSync('src/icor-kit/settings.css', 'utf8');
   const own = readFileSync('src/terminal.css', 'utf8');
   const out = [
     '/* ICOR Terminal - styles.css is ASSEMBLED by esbuild.config.mjs.',
     ' * Edit src/terminal.css, never this file. Section 1 is @xterm/xterm/css/xterm.css',
-    ' * verbatim (MIT, see THIRD-PARTY-NOTICES.md); section 2 is the plugin. */',
+    ' * verbatim (MIT, see THIRD-PARTY-NOTICES.md); the kits follow (INKLINE\'s plugin kit,',
+    ' * the ICOR kit\'s settings page); section 2 is the plugin. */',
     '',
     '/* ==================================================== 1. xterm.css (upstream) */',
     '',
     xterm.trim(),
+    '',
+    '/* ==================================================== kits: INKLINE plugin kit, ICOR kit settings */',
+    '',
+    kit.trim(),
+    '',
+    settings.trim(),
     '',
     '/* ==================================================== 2. ICOR Terminal */',
     '',

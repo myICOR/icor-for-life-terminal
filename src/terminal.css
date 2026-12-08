@@ -13,9 +13,6 @@
   --ict-faint: var(--ink-paper-faint, var(--text-muted));
   --ict-cursor: var(--ink-marker, #d43f16);
   --ict-marker: var(--ink-marker, #d43f16);
-  --ict-marker-fill: var(--ink-marker-fill, #b93613);
-  --ict-marker-up: var(--ink-marker-fill-hover, #8f2e10);
-  --ict-on-marker: var(--ink-on-marker, #fff6f0);
   --ict-selection: var(--ink-marker-selection, rgba(212, 63, 22, 0.25));
   --ict-selection-inactive: var(--ink-marker-selection, rgba(212, 63, 22, 0.16));
   --ict-search-match: var(--ink-hue-yellow, #7f662f);
@@ -57,9 +54,6 @@
 .theme-dark .ict-root, .theme-dark .ict-settings, .theme-dark .ict-menu, .theme-dark .ict-modal {
   --ict-cursor: var(--ink-marker, #ff5a2d);
   --ict-marker: var(--ink-marker, #ff5a2d);
-  --ict-marker-fill: var(--ink-marker-fill, #ff5a2d);
-  --ict-marker-up: var(--ink-marker-fill-hover, #ff7248);
-  --ict-on-marker: var(--ink-on-marker, #180e08);
   --ict-selection: var(--ink-marker-selection, rgba(255, 90, 45, 0.25));
   --ict-selection-inactive: var(--ink-marker-selection, rgba(255, 90, 45, 0.16));
   --ict-search-match: var(--ink-hue-yellow, #c2a35c);
@@ -121,13 +115,30 @@
 .ict-btn:focus-visible { outline: 2px solid var(--ict-marker); outline-offset: 2px; }
 .ict-btn-icon { padding: 4px; }
 .ict-btn-icon .svg-icon { width: 14px; height: 14px; }
-.ict-btn-marker {
-  background: var(--ict-marker-fill);
-  color: var(--ict-on-marker);
-  border-color: transparent;
+/* INKLINER: the one primary action is calm, a quiet surface one step above
+   the row with the hairline, and it shows its key. No marker fill. */
+.ict-btn-primary {
+  background: var(--ict-wash);
+  color: var(--ict-fg);
 }
-.ict-btn-marker:hover { background: var(--ict-marker-up); }
-.ict-btn-marker .svg-icon { width: 14px; height: 14px; }
+.ict-btn-primary:hover { background: var(--ict-input); }
+.ict-btn-primary .svg-icon { width: 14px; height: 14px; }
+.ict-key {
+  display: none;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-family: var(--ict-body);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--ict-dim);
+  background: var(--ict-input);
+  box-shadow: inset 0 0 0 1px var(--ict-hairline);
+}
+.ict-btn-primary .ict-key, .ict-modal .ict-btn-primary .ict-key { display: inline-grid; }
+.ict-modal .ict-btn-primary { display: inline-flex; align-items: center; gap: 8px; box-shadow: none; border: 1px solid var(--ict-hairline); }
 
 /* ------------------------------------------------------------ 1 the pane */
 
@@ -233,25 +244,18 @@
 
 /* ------------------------------------------------------------ 4 settings */
 
-.ict-settings-section {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 24px 0 8px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--ict-hairline);
-}
-.ict-settings-index { font-family: var(--ict-mono); font-size: 11px; color: var(--ict-marker); }
-.ict-settings-name { font-family: var(--ict-body); font-weight: 600; }
-.ict-settings-profiles { flex-direction: column; align-items: stretch; }
-.ict-settings-profiles .setting-item-control { justify-content: flex-start; }
-.ict-profiles { display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 12px; }
-.ict-profile {
-  border: 1px solid var(--ict-hairline);
-  border-radius: var(--ict-r-subtle);
-  padding: 4px 12px 8px;
-}
-.ict-profile .setting-item { border-top: 0; padding: 8px 0; }
-.ict-profile-head { padding: 8px 0 0; }
-.ict-profile-add .setting-item-control { justify-content: flex-start; }
+/* The page is the ICOR kit's (its look comes before this section in
+   styles.css). Two things of the Terminal's own: a text area fills its
+   stacked row, and the profile dialog's foot puts Done at the end, with
+   Remove a quiet button whose words turn to the error colour on hover. */
+.ict-set-textarea .setting-item-control textarea { width: 100%; min-height: 72px; font-family: var(--ict-mono); }
+.ict-set-dialog-foot.setting-item { border-top: 0; padding-top: 4px; }
+.ict-set-dialog-foot .setting-item-info { display: none; }
+.ict-set-dialog-foot .setting-item-control { flex: 1; gap: 8px; }
+.ict-set-remove.ik-btn.ik-btn { color: var(--ik-text-2, var(--text-muted)); margin-right: auto; }
+.ict-set-remove.ik-btn.ik-btn:hover { color: var(--ik-bad, var(--text-error)); }
+/* In a dialog Obsidian's `.modal:not(.mod-settings) .setting-item` takes a
+   row's side padding away; the profile dialog gives the kit's rows theirs back. */
+.modal.ict-set-dialog .ik-set .ik-set-row.setting-item { padding: 14px 16px; border: 0; }
+.modal.ict-set-dialog .ik-set .ik-set-row.ik-set-row--bare { padding: 10px 16px; }
 .ict-modal-error { color: var(--ict-destructive-text); font-size: var(--font-ui-small); margin-bottom: 8px; }
