@@ -1,4 +1,4 @@
-/* ICOR kit 1.14.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
+/* ICOR kit 1.15.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
 /* The daily page's parts (kit 1.7.0): the rows, groups, menu, toast and skeleton every ICOR plugin draws with in the
  * right sidebar, and the shim that keeps kit 1.5/1.6's `daily.section()` working. Spec: "design - Agenda and Context
  * sidebar" (5 Dec 2026), which replaced the in-pane side of "design - Daily page side section".
@@ -16,7 +16,7 @@
  *
  * Row events (bubbling, cancelable, on the row): icor-daily:key {key}: the owner that drew the row acts and calls
  * preventDefault. Nothing is imported from Obsidian: its Scope, Platform and setIcon come in through useObsidian. */
-import { docOf, drawIcon, kitObsidian, kitQuiet, winOf } from './settings';
+import { docOf, newEl, drawIcon, kitObsidian, kitQuiet, winOf } from './settings';
 import { CONTEXT_DAY_PART, contextRegistry, kitHome, mainWin, stepIndex, type ContextCtx } from './context';
 
 /* ─── the pure parts ─────────────────────────────────────────────────────────────────────────────────────────────── */
@@ -137,7 +137,7 @@ interface Appish {
 /* ─── small DOM helpers (through the element's own document: pop-out windows) ─────────────────────────────────────── */
 
 function mk<K extends keyof HTMLElementTagNameMap>(parent: HTMLElement, tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
-  const e = docOf(parent).createElement(tag);
+  const e = newEl(parent, tag);
   if (cls) e.className = cls;
   if (text !== undefined) e.textContent = text;
   parent.appendChild(e);

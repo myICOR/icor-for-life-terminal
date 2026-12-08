@@ -1,4 +1,4 @@
-/* ICOR kit 1.14.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
+/* ICOR kit 1.15.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
 /* The nav contract (kit 1.6.0, ICOR-67; first written as a parallel 1.5.0; kit 1.6.1, ICOR-72: a bot's sessions, group
  * rooms and the bots' own faces): what each ICOR plugin shows in ICOR Interface's App navigation, and how.
  *

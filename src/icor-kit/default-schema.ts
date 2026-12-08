@@ -1,4 +1,4 @@
-/* ICOR kit 1.14.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
+/* ICOR kit 1.15.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
 /* The schema the ICOR kit falls back on when a vault has none: _System/schema.json of ICOR for Life 3.0, made by
  * node kit/sync.mjs --schema-from <schema.json>. Data only; read it through defaultSchema(). */
 export const DEFAULT_SCHEMA: unknown = {

@@ -1,4 +1,4 @@
-/* ICOR kit 1.14.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
+/* ICOR kit 1.15.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
 /* ICOR kit: the update guard (kit 1.12.0, 1.12.1, 1.12.2, feedback, 7 Dec 2026: before ICOR for Life 3.0 goes public, every plugin gets an
  * update guard, so the first public release already protects members from later breaking changes).
  *
@@ -49,7 +49,7 @@
  *
  * Pure, for the tests: compareVersions, pendingChanges, guardDecision, ownData, backupPathFor, crc32, zipStore, releaseNotesUrl,
  * guardHeading, safeVaultPath. The rest takes the plugin (and through it the app); the kit imports nothing. */
-import { docOf, kitObsidian, kitQuiet, registerHeaderHook, banner } from './settings';
+import { docOf, newEl, kitObsidian, kitQuiet, registerHeaderHook, banner } from './settings';
 import { kitHome, mainWin } from './context';
 
 // ------------------------------------------------------------------------------------------------------------------
@@ -344,7 +344,7 @@ export function crc32(bytes: Uint8Array): number {
     for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; CRC[i] = c >>> 0; }
   }
   let c = 0xffffffff;
-  for (let i = 0; i < bytes.length; i++) c = CRC[(c ^ (bytes[i] as number)) & 0xff]! ^ (c >>> 8);
+  for (const b of bytes) c = (CRC[(c ^ b) & 0xff] ?? 0) ^ (c >>> 8);
   return (c ^ 0xffffffff) >>> 0;
 }
 
@@ -927,7 +927,7 @@ class UpdateGuardImpl implements UpdateGuard {
       const m = new Modal(this.plugin.app);
       const el = m.contentEl, doc = docOf(el);
       const mk = <K extends keyof HTMLElementTagNameMap>(parent: HTMLElement, tag: K, cls?: string, text?: string) => {
-        const e = doc.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; parent.appendChild(e); return e;
+        const e = newEl(doc, tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; parent.appendChild(e); return e;
       };
       m.modalEl.classList.add('ik-guard', 'ik-guard--undo');
       m.modalEl.setAttribute('role', 'alertdialog');
@@ -1023,7 +1023,7 @@ class UpdateGuardImpl implements UpdateGuard {
         const had = actions.querySelector('.ik-guard-badge');
         if (!this.waiting) { had?.remove(); continue; }
         if (had) continue;
-        const b = docOf(actions).createElement('button');
+        const b = newEl(actions, 'button');
         b.type = 'button';
         b.className = 'ik-guard-badge';
         b.textContent = 'Update waiting: review';
@@ -1047,12 +1047,14 @@ class UpdateGuardImpl implements UpdateGuard {
     if (!this.waiting) {
       const a = this.undoable;
       if (!a) return;
-      const latest = a.changes[a.changes.length - 1]!;
+      const latest = a.changes.at(-1);
+      if (!latest) return;
       const undo = banner(page, { text: `${guardHeading(this.name, latest)}. If it does not suit you, you can put your notes back as they were.`, icon: 'history', action: { label: "Undo this update's changes to my notes", run: () => this.openUndo() } });
       undo.classList.add('ik-set-banner--quiet', 'ik-guard-line', 'ik-guard-line--undo');
       return;
     }
-    const latest = this.pending[this.pending.length - 1]!;
+    const latest = this.pending.at(-1);
+    if (!latest) return;
     const line = banner(page, { text: `Update waiting: ${guardHeading(this.name, latest)}. It works as before until you review it.`, icon: 'info', action: { label: 'Review', run: () => this.open({ user: true }) } });
     line.classList.add('ik-set-banner--quiet', 'ik-guard-line');
   }
@@ -1094,12 +1096,13 @@ class UpdateGuardImpl implements UpdateGuard {
         if (this.openNow) return;   // the person opened it meanwhile (the command, the badge)
         this.openNow = true;
       }
-      if (!this.waiting) { this.openNow = false; return; }
+      const latest = this.pending.at(-1);
+      if (!latest) { this.openNow = false; return; }
       const Modal = (kitObsidian() as unknown as { Modal?: new (app: unknown) => ObModal } | null)?.Modal;
       if (!Modal) { console.warn(`${this.name}: an update waits for your OK (review it in the settings)`); this.openNow = false; return; }
       await new Promise<void>((done) => {
         const m = new Modal(this.plugin.app);
-        const first = this.drawNotice(m, done);
+        const first = this.drawNotice(m, latest, done);
         m.open();
         first.focus();
       });
@@ -1109,11 +1112,10 @@ class UpdateGuardImpl implements UpdateGuard {
     }
   }
 
-  private drawNotice(m: ObModal, done: () => void): HTMLElement {
-    const latest = this.pending[this.pending.length - 1]!;
+  private drawNotice(m: ObModal, latest: BreakingChange, done: () => void): HTMLElement {
     const el = m.contentEl, doc = docOf(el);
     const mk = <K extends keyof HTMLElementTagNameMap>(parent: HTMLElement, tag: K, cls?: string, text?: string) => {
-      const e = doc.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; parent.appendChild(e); return e;
+      const e = newEl(doc, tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; parent.appendChild(e); return e;
     };
     m.modalEl.classList.add('ik-guard');
     m.modalEl.setAttribute('role', 'alertdialog');

@@ -492,7 +492,7 @@
 .ik-seg.ik-seg > [aria-selected="true"] .ik-seg__count, .ik-seg.ik-seg > [aria-checked="true"] .ik-seg__count, .ik-seg.ik-seg > [aria-pressed="true"] .ik-seg__count { color: var(--ik-text-2, var(--text-muted)); }
 /* icon-only: a square segment; the name is its aria-label (Obsidian shows it on hover) */
 .ik-seg.ik-seg > .ik-seg__opt--icon, .ik-seg.ik-seg.ik-seg--icons > * { padding: 0; width: calc(var(--ik-seg-h) - 2 * var(--ik-seg-pad)); }
-.ik-seg__opt--icon .ik-seg__label, .ik-seg--icons .ik-seg__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ik-seg__opt--icon .ik-seg__label, .ik-seg--icons .ik-seg__label { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; white-space: nowrap; }
 /* the small one, for a 28 px bar inside a panel head */
 .ik-seg.ik-seg.ik-seg--sm { --ik-seg-h: 28px; }
 .ik-seg.ik-seg.ik-seg--sm > * { padding: 0 var(--size-4-2, 8px); font-size: var(--ik-t-meta, 12px); border-radius: var(--ik-r-chip, 6px); }
@@ -695,7 +695,7 @@ body.is-mobile .ik-seg.ik-seg, body.is-mobile .ik-seg.ik-seg.ik-seg--sm { --ik-s
   .ik-btn.ik-btn:active, .ik-btn.ik-btn--marker:active { transform: none; }
 }
 
-/* ICOR kit 1.14.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
+/* ICOR kit 1.15.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
 /* ICOR kit 1.2.0: the settings page every ICOR for Life plugin draws (kit/settings.ts draws the parts), and the type
    badge (kit/index.ts typeBadge) every plugin draws the same way. It sits on
    INKLINE's plugin kit (ik-btn, ik-field, ik-key, ik-chip, ik-seg, ik-empty) and reads only its tokens, each with
@@ -719,7 +719,7 @@ body.is-mobile .ik-seg.ik-seg, body.is-mobile .ik-seg.ik-seg.ik-seg--sm { --ik-s
 /* hidden means hidden (kit 1.1.2): the plugin kit gives .ik-btn.ik-btn, fields and chips a display of their own,
    which outranks the browser's [hidden] rule, so a reset button stayed beside its "Replace them?", and "↺ Default"
    showed on a folder that already was the default. Whatever the kit hides with the hidden attribute stays hidden.
-   The doubled [hidden] outranks every display the plugin kit and this file give (lint allows no !important).
+   The doubled [hidden] outranks every display the plugin kit and this file give (the lint allows no important flag).
    Kit 1.1.4: wherever it sits. A row the kit hides is also Obsidian's .setting-item, whose display: flex outranked
    the rule when the row was outside .ik-set (an empty row showed in Ink 1.18.0). Any element with an ik- class, and
    anything inside the page or the tab, hides at (0,4,0) or (0,3,0): above Obsidian's .setting-item and its
@@ -897,13 +897,12 @@ body.is-mobile .ik-seg.ik-seg, body.is-mobile .ik-seg.ik-seg.ik-seg--sm { --ik-s
 /* ---------- links ------------------------------------------------------- */
 .ik-set-link {
   color: var(--ik-text, var(--text-normal));
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-  transition: text-decoration-color var(--ik-quick, 140ms ease);
+  /* the line is a 1 px border, not text-decoration-color (kit 1.15.0: the directory's CSS lint) */
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  transition: border-color var(--ik-quick, 140ms ease);
 }
-.ik-set-link:hover { color: var(--ik-text, var(--text-normal)); text-decoration-color: currentColor; }
+.ik-set-link:hover { color: var(--ik-text, var(--text-normal)); border-bottom-color: currentColor; }
 .ik-set-link__out { display: inline-block; margin-left: var(--size-2-1, 2px); font-size: 11px; text-decoration: none; }
 
 /* ---------- the connection block ---------------------------------------- */
@@ -1050,7 +1049,7 @@ body.is-mobile .ik-seg.ik-seg, body.is-mobile .ik-seg.ik-seg.ik-seg--sm { --ik-s
 .ik-set-hotkey__clear svg { width: 14px; height: 14px; }
 .ik-set-hotkey__msg { font-size: var(--ik-t-meta, 12px); line-height: 16px; color: var(--ik-text-2, var(--text-muted)); }
 .ik-set-hotkey__msg:empty { display: none; }
-.ik-set-hotkey-wrap:has(.ik-set-hotkey.is-bad) .ik-set-hotkey__msg { color: var(--ik-bad, var(--text-error)); }
+.ik-set-hotkey-wrap.is-bad .ik-set-hotkey__msg { color: var(--ik-bad, var(--text-error)); }
 
 /* the day picker */
 .ik-set-days { display: inline-flex; gap: var(--size-4-1, 4px); }
@@ -1155,8 +1154,7 @@ body.is-mobile .ik-seg.ik-seg, body.is-mobile .ik-seg.ik-seg.ik-seg--sm { --ik-s
   justify-content: flex-end;
   align-items: center;
   align-content: flex-start;
-  column-gap: var(--size-4-3, 12px);
-  row-gap: var(--size-4-2, 8px);
+  gap: var(--size-4-2, 8px) var(--size-4-3, 12px);
   box-sizing: border-box;
   min-width: 0;
   max-height: 18px;
@@ -1471,7 +1469,7 @@ body.is-mobile .ik-seg.ik-seg, body.is-mobile .ik-seg.ik-seg.ik-seg--sm { --ik-s
 .ids-row.is-twin { box-shadow: inset 0 0 0 1px var(--ik-border-2, var(--background-modifier-border-focus)); }
 .ids-note { margin: var(--size-2-3, 6px) 0; padding: 0 var(--size-4-2, 8px); font-size: var(--ik-t-meta, 12px); line-height: 16px; color: var(--ik-text-2, var(--text-muted)); }
 .ids-note code { font: 500 11.5px/16px var(--font-monospace); padding: 0 var(--size-4-1, 4px); border-radius: 4px; background: var(--ik-fill, var(--background-modifier-hover)); color: var(--ik-text, var(--text-normal)); }
-.ids-link.ids-link { padding: 0; border: 0; background: none; box-shadow: none; height: auto; color: var(--ik-text-2, var(--text-muted)); font-size: var(--ik-t-meta, 12px); text-decoration: underline; text-decoration-color: var(--ik-border-2, var(--background-modifier-border-focus)); text-underline-offset: 3px; cursor: pointer; }
+.ids-link.ids-link { padding: 0; border: 0; background: none; box-shadow: none; height: auto; color: var(--ik-text-2, var(--text-muted)); font-size: var(--ik-t-meta, 12px); border-bottom: 1px solid var(--ik-border-2, var(--background-modifier-border-focus)); text-decoration: none; cursor: pointer; }
 .ids-menu { position: absolute; left: 12px; right: 12px; z-index: 50; display: flex; flex-direction: column; gap: var(--size-2-1, 2px); padding: var(--size-2-3, 6px); border-radius: var(--ik-r-md, 10px); background: var(--ik-float-bg, var(--background-secondary)); box-shadow: var(--ik-float-sm, var(--shadow-s)); animation: ids-in var(--ik-quick, 140ms ease); }
 .ids-menu__label { padding: var(--size-4-1, 4px) var(--size-4-2, 8px) var(--size-4-2, 8px); font-size: var(--ik-t-meta, 12px); line-height: 16px; color: var(--ik-text-2, var(--text-muted)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ids-menu__item { display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 0 var(--size-4-2, 8px); border-radius: var(--ik-r-xs, 6px); outline: none; cursor: default; white-space: nowrap; }
@@ -1521,7 +1519,7 @@ body.is-mobile .ik-seg.ik-seg, body.is-mobile .ik-seg.ik-seg.ik-seg--sm { --ik-s
 .icor-context__failed { display: flex; align-items: center; gap: var(--size-2-3, 6px); padding: var(--size-4-2, 8px); color: var(--ik-text-2, var(--text-muted)); font-size: var(--ik-t-meta, 12px); }
 .icor-context__foot.icor-context__foot { flex: none; max-height: 36px; padding: 9px var(--size-4-3, 12px); margin: 0; }
 .icor-context__foot[hidden] { display: none; }
-.icor-context__live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.icor-context__live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; opacity: 0; white-space: nowrap; }
 .icor-context__empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--size-4-2, 8px); margin: var(--size-4-6, 24px) var(--size-4-1, 4px) 0; padding: var(--size-4-3, 12px); }
 .icor-context__empty-icon { display: inline-flex; color: var(--ik-text-3, var(--text-faint)); }
 .icor-context__empty-icon svg { width: 22px; height: 22px; }
@@ -1581,7 +1579,7 @@ body.is-mobile .ik-seg.ik-seg, body.is-mobile .ik-seg.ik-seg.ik-seg--sm { --ik-s
 .ik-set .ik-set-row__sub { margin-top: var(--size-4-1, 4px); }
 .ik-set-list__main, .ik-set-connect__who { gap: var(--size-4-1, 4px); }
 .ik-set-connect__head > .ik-set-connect__logo { align-self: flex-start; margin-top: -1px; }
-.ik-set-list__row:has(.ik-set-list__sub) > .ik-set-list__icon { align-self: flex-start; margin-top: 5px; }
+.ik-set-list__row.has-sub > .ik-set-list__icon { align-self: flex-start; margin-top: 5px; }
 /* kit 1.10.1: the Advanced fold's title and its line, 4 px apart like every name and its line */
 .ik-set-advanced__title + .ik-set-advanced__sub { margin-top: var(--size-4-1, 4px); }
 

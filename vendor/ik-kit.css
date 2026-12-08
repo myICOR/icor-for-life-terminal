@@ -205,7 +205,7 @@
 .ik-seg.ik-seg > [aria-selected="true"] .ik-seg__count, .ik-seg.ik-seg > [aria-checked="true"] .ik-seg__count, .ik-seg.ik-seg > [aria-pressed="true"] .ik-seg__count { color: var(--ik-text-2, var(--text-muted)); }
 /* icon-only: a square segment; the name is its aria-label (Obsidian shows it on hover) */
 .ik-seg.ik-seg > .ik-seg__opt--icon, .ik-seg.ik-seg.ik-seg--icons > * { padding: 0; width: calc(var(--ik-seg-h) - 2 * var(--ik-seg-pad)); }
-.ik-seg__opt--icon .ik-seg__label, .ik-seg--icons .ik-seg__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ik-seg__opt--icon .ik-seg__label, .ik-seg--icons .ik-seg__label { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; white-space: nowrap; }
 /* the small one, for a 28 px bar inside a panel head */
 .ik-seg.ik-seg.ik-seg--sm { --ik-seg-h: 28px; }
 .ik-seg.ik-seg.ik-seg--sm > * { padding: 0 var(--size-4-2, 8px); font-size: var(--ik-t-meta, 12px); border-radius: var(--ik-r-chip, 6px); }

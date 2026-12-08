@@ -1,4 +1,4 @@
-/* ICOR kit 1.14.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
+/* ICOR kit 1.15.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
 /* The ICOR kit's settings page: one way for every ICOR for Life plugin to draw its settings tab, the INKLINER way
  * (kit 1.1.0). The look is kit/settings.css (classes ik-set-*); this file draws the parts and wires their behaviour.
  *
@@ -81,6 +81,17 @@ type Owned = Node & { doc?: Document; win?: Window };
 export const docOf = (el: Node): Document => (el as Owned).doc ?? (el.ownerDocument as Document);
 /** The window an element lives in: Obsidian's el.win, else its document's. */
 export const winOf = (el: Node): Window => (el as Owned).win ?? (docOf(el).defaultView as Window);
+/** Obsidian's element maker, which it puts on every window it opens (a pop-out window has its own). */
+type WinMakes = { createEl?: <K extends keyof HTMLElementTagNameMap>(tag: K) => HTMLElementTagNameMap[K] };
+/** The DOM's own maker: only where Obsidian's is not loaded (the tests' fake DOMs). */
+type DomMakes = { createElement<K extends keyof HTMLElementTagNameMap>(tag: K): HTMLElementTagNameMap[K] };
+/** A new element, not attached yet, in the window `near` lives in (`near` is an element or a document): Obsidian's
+ *  `createEl` (kit 1.15.0, the directory's obsidianmd/prefer-create-el), else the DOM's own `createElement`. */
+export function newEl<K extends keyof HTMLElementTagNameMap>(near: Node, tag: K): HTMLElementTagNameMap[K] {
+  const doc = typeof (near as Partial<DomMakes>).createElement === 'function' ? (near as Document) : docOf(near);
+  const win = ((doc as Owned & { win?: Window }).win ?? doc.defaultView) as WinMakes | null;
+  return typeof win?.createEl === 'function' ? win.createEl(tag) : (doc as DomMakes).createElement(tag);
+}
 
 /* ─── a failure the kit lets pass (kit 1.12.3) ───────────────────────────────────────────────────────────────────── */
 
@@ -100,7 +111,7 @@ let seq = 0;
 const uid = (what: string) => `ik-set-${what}-${++seq}`;
 
 function mk<K extends keyof HTMLElementTagNameMap>(parent: HTMLElement, tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
-  const e = docOf(parent).createElement(tag);
+  const e = newEl(parent, tag);
   if (cls) e.className = cls;
   if (text !== undefined) e.textContent = text;
   parent.appendChild(e);
@@ -501,7 +512,7 @@ export function confirmInPlace(button: HTMLElement, o: { ask: string; confirm: s
   button.addEventListener('click', () => {
     const parent = button.parentElement;
     if (!parent) return;
-    const box = docOf(button).createElement('span');
+    const box = newEl(button, 'span');
     box.className = 'ik-set-confirm';
     box.setAttribute('role', 'group');
     parent.insertBefore(box, button);
@@ -1010,6 +1021,7 @@ export function hotkeyField(host: HTMLElement | KitSetting, o: { value: string |
     msg.textContent = '';
     const who = value && !recording ? o.conflict?.(value) : null;
     field.classList.toggle('is-bad', !!who);
+    root.classList.toggle('is-bad', !!who);
     if (who) msg.textContent = `${chordCaps(value as string, mac)} is taken by ${who}. Pick another.`;
     else if (!value && !recording && o.suggest) {
       const s = o.suggest;
@@ -1074,7 +1086,7 @@ export function list(host: HTMLElement, o: { items: ListItem[]; add?: Action; em
     if (it.icon) icon(mk(r, 'span', 'ik-set-list__icon'), it.icon).setAttribute('aria-hidden', 'true');
     const main = mk(r, 'div', 'ik-set-list__main');
     mk(main, 'span', 'ik-set-list__name', it.name);
-    if (it.sub) mk(main, 'span', 'ik-set-list__sub', it.sub);
+    if (it.sub) { mk(main, 'span', 'ik-set-list__sub', it.sub); r.classList.add('has-sub'); }
     if (it.status) mk(r, 'span', 'ik-set-list__status', it.status);
     if (it.menu?.length) {
       const m = mk(r, 'button', 'ik-icon-btn ik-set-list__menu');
