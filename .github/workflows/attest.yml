@@ -1,0 +1,58 @@
+# Written by release/publish.py in the ICOR for Life scaffold; a change goes there, not here.
+#
+# Artifact attestations for each release: GitHub records, signed, that the release's main.js, manifest.json and
+# styles.css came from this repository at the release's tag. It builds the tagged source the way the Obsidian
+# community directory's build verification does (npm ci, npm run build), checks that every release asset is
+# byte-for-byte what the source gives, and only then attests the assets. Check one with:
+#   gh attestation verify main.js -R <owner>/<repo>
+name: Attest release assets
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The release to attest (x.y.z)"
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  attest:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Build the tagged source
+        run: |
+          if [ -f package.json ] && node -e "process.exit(require('./package.json').scripts?.build ? 0 : 1)"; then
+            npm ci --no-audit --no-fund
+            npm run build
+          else
+            echo "No build script: the committed files are the release."
+          fi
+      - name: Check that every release asset is the source's file
+        run: |
+          mkdir -p "$RUNNER_TEMP/assets"
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D "$RUNNER_TEMP/assets"
+          for f in "$RUNNER_TEMP"/assets/*; do
+            n=$(basename "$f")
+            if [ ! -f "$n" ]; then echo "::error::$n is in release $TAG but not in the source"; exit 1; fi
+            if ! cmp -s "$f" "$n"; then echo "::error::$n in release $TAG is not what the source builds"; exit 1; fi
+            echo "OK $n"
+          done
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: ${{ runner.temp }}/assets/*

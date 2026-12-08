@@ -1,4 +1,4 @@
-/* ICOR kit 1.14.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
+/* ICOR kit 1.15.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
 /* The kit's controls (kit 1.8.0, ICOR-70): one segmented control and the work-state glyphs every ICOR plugin draws the
  * same way. Feedback, 5 Dec 2026, on Focus's Today/Map/List and the Planner tray's tabs: "tabs like this are not properly
  * INKLINERL designed yet ... ensure that all the designs are properly refactored and use common tokens".
@@ -22,7 +22,7 @@
  *       started, paused, done, logged (done and reviewed), dropped; 'waiting' draws paused. Only done has a colour
  *       (--ik-state-done, green); the rest are the text greys by shape (rules 21-22).
  * Pure helpers for tests: segStep, segKeyTip, workStateOf. */
-import { docOf, drawIcon, segFits, winOf, type KitSetting } from './settings';
+import { docOf, newEl, drawIcon, segFits, winOf, type KitSetting } from './settings';
 import { kitStatus, type WorkState } from './daily';
 import { mainWin } from './context';
 
@@ -96,11 +96,11 @@ export function segmentedControl(parent: HTMLElement, spec: SegSpec): SegHandle 
   const role = spec.role ?? 'tablist';
   const itemRole = role === 'tablist' ? 'tab' : 'radio';
   const on = role === 'tablist' ? 'aria-selected' : 'aria-checked';
-  const el = doc.createElement('div');
+  const el = newEl(doc, 'div');
   el.className = ['ik-seg', spec.icons ? 'ik-seg--icons' : '', spec.size === 'sm' ? 'ik-seg--sm' : '', spec.fill ? 'ik-seg--fill' : '', spec.scroll ? 'ik-seg--scroll' : '', spec.cls ?? ''].filter(Boolean).join(' ');
   el.setAttribute('role', role);
   // named through a hidden label, not aria-label: Obsidian shows an aria-label as a tooltip over the whole track
-  const nameEl = doc.createElement('span');
+  const nameEl = newEl(doc, 'span');
   nameEl.id = `ik-seg-${++segUid}`;
   nameEl.hidden = true;
   nameEl.textContent = spec.label;
@@ -111,18 +111,18 @@ export function segmentedControl(parent: HTMLElement, spec: SegSpec): SegHandle 
   let value = spec.value;
   const buttons: HTMLButtonElement[] = [];
   for (const o of spec.options) {
-    const b = doc.createElement('button');
+    const b = newEl(doc, 'button');
     b.type = 'button';
     const iconOnly = !!(spec.icons || o.iconOnly) && !!o.icon;
     b.className = ['ik-seg__opt', iconOnly ? 'ik-seg__opt--icon' : '', o.cls ?? ''].filter(Boolean).join(' ');
     b.setAttribute('role', itemRole);
     b.dataset.value = o.value;
-    if (o.icon) { const i = doc.createElement('span'); i.className = 'ik-seg__icon'; i.setAttribute('aria-hidden', 'true'); b.appendChild(i); drawIcon(i, o.icon); }
-    const l = doc.createElement('span');
+    if (o.icon) { const i = newEl(doc, 'span'); i.className = 'ik-seg__icon'; i.setAttribute('aria-hidden', 'true'); b.appendChild(i); drawIcon(i, o.icon); }
+    const l = newEl(doc, 'span');
     l.className = 'ik-seg__label';
     l.textContent = o.label;
     b.appendChild(l);
-    if (o.count !== undefined && o.count !== '') { const c = doc.createElement('span'); c.className = 'ik-seg__count'; c.textContent = String(o.count); b.appendChild(c); }
+    if (o.count !== undefined && o.count !== '') { const c = newEl(doc, 'span'); c.className = 'ik-seg__count'; c.textContent = String(o.count); b.appendChild(c); }
     if (o.key) b.setAttribute('aria-keyshortcuts', o.key);
     // icon-only: Obsidian's tooltip reads aria-label (the name); with words, a quiet native tooltip with the key
     if (iconOnly) { b.setAttribute('aria-label', o.tip || o.label); if (o.key) b.title = segKeyTip(o.label, o.key, o.tip); }

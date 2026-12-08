@@ -1,4 +1,4 @@
-/* ICOR kit 1.14.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
+/* ICOR kit 1.15.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
 /* ICOR kit: an object's avatar (kit 1.11.0, feedback, 6 Dec 2026: "For person we should add a profile image property that
  * gets used across the app e.g. in the map it would show those images. same for companies with company logos. and if no
  * image is added it shows only the object icon.")
@@ -37,8 +37,8 @@ export function imageLinkOf(value: unknown): string | null {
   if (!s) return null;
   const wiki = /^!?\[\[([^\]|#]+)(?:[#|][^\]]*)?\]\]$/.exec(s);
   const md = /^!?\[[^\]]*\]\(<?([^)>]+)>?\)$/.exec(s);
-  if (wiki) s = wiki[1]!.trim();
-  else if (md) s = asWritten(md[1]!.trim());
+  if (wiki) s = (wiki[1] ?? '').trim();
+  else if (md) s = asWritten((md[1] ?? '').trim());
   if (/^[a-z]+:\/\//i.test(s)) return null;              // a web address: never fetched
   const ext = /\.([a-z0-9]+)$/i.exec(s)?.[1]?.toLowerCase();
   return ext && AVATAR_EXTENSIONS.includes(ext) ? s : null;

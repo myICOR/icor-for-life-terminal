@@ -1,4 +1,4 @@
-/* ICOR kit 1.14.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
+/* ICOR kit 1.15.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
 /* Instant creation (kit 1.9.0, ICOR-77): a new note opens at once, no dialog first.
  *
  * Feedback, 5 Dec 2026: "creating new notes or journal entries and probably also other content should never show an upfront
@@ -36,7 +36,7 @@
  * Only notes made here, by the instant path, ever go on the list; a note a caller holds (made through an API with links
  * or values filled in), a nested canvas, a handwriting note, a folder-shaped type, are never remembered, so never
  * trashed. */
-import { docOf, keyHints, kitQuiet } from './settings';
+import { docOf, newEl, keyHints, kitQuiet } from './settings';
 
 // ------------------------------------------------------------------------------------------------------------------
 // Pure
@@ -62,7 +62,7 @@ export function slugify(title: string, maxWords = 6, maxLength = 60): string {
     if (out.length && out.join('-').length + 1 + w.length > maxLength) break;
     out.push(w);
   }
-  while (out.length > 1 && SMALL_WORDS.has(out[out.length - 1] as string)) out.pop();
+  while (out.length > 1 && SMALL_WORDS.has(out.at(-1) ?? '')) out.pop();
   return out.join('-');
 }
 
@@ -216,7 +216,7 @@ export function nudgeOf(type: string, spec: FreshSpec | null | undefined, fm: Re
   if (!started || !spec) return null;
   if (MUST_CONNECT.includes(type)) {
     const have = CONNECT_FIELDS.filter((f) => spec.links?.[f]);
-    if (have.length && have.every((f) => emptyValue(fm[f]))) return { field: have[0] as string, text: 'Connect it to a project, Key Element or topic' };
+    if (have.length && have.every((f) => emptyValue(fm[f]))) return { field: have[0] ?? '', text: 'Connect it to a project, Key Element or topic' };
   }
   for (const f of spec.required ?? []) {
     if (NOT_ASKED.has(f) || !emptyValue(fm[f]) || optionalNow(spec, f, fm)) continue;
@@ -476,7 +476,7 @@ export function freshNotes(host: FreshHost, opts: FreshOptions): FreshHandle {
     const sizer = root.querySelector<HTMLElement>('.cm-sizer') ?? root.querySelector<HTMLElement>('.view-content');
     let hints: HTMLElement | null = null;
     if (sizer) {
-      const box = doc.createElement('div');
+      const box = newEl(doc, 'div');
       box.className = 'ik-fresh-hints';
       // right under the text (before the linked mentions), on the text column
       const text = sizer.querySelector(':scope > .cm-contentContainer');
@@ -533,11 +533,11 @@ export function freshNotes(host: FreshHost, opts: FreshOptions): FreshHandle {
         return `${head}${typed.trim()}\n${body}`;
       });
       exists?.remove();
-      exists = doc.createElement('div');
+      exists = newEl(doc, 'div');
       exists.className = 'ik-fresh-exists';
       const what = o.noun ?? 'note';
       exists.textContent = `A ${what} called ${other.basename} exists · `;
-      const k = doc.createElement('span'); k.className = 'ik-key ik-key--quiet'; k.textContent = '⌘↵';
+      const k = newEl(doc, 'span'); k.className = 'ik-key ik-key--quiet'; k.textContent = '⌘↵';
       exists.appendChild(k);
       exists.appendChild(doc.createTextNode(' open it'));
       t.insertAdjacentElement('afterend', exists);

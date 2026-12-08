@@ -1,4 +1,4 @@
-/* ICOR kit 1.14.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
+/* ICOR kit 1.15.0, copied from icor-for-life-objects/kit by kit/sync.mjs. Do not edit this copy: change kit/ in ICOR Objects, then sync. */
 /* The ICOR kit: how every ICOR for Life plugin reads the vault's structure, in one place.
  *
  * Source of truth: kit/ in the ICOR Objects repository. Each plugin carries a COPY (node kit/sync.mjs <its repo>), so
@@ -35,7 +35,7 @@
  * navItemOf, navChanged, appNavOpen, NAV_VIEW_TYPE, NAV_CHANGED); since kit 1.6.1 a bot's sessions, group rooms and the
  * bots' own faces (navSessionOk, navSessionsOrdered, navSessionsShown, navMarkerSession, navSessionOf, navStateOfAll). */
 import { DEFAULT_SCHEMA } from './default-schema';
-import { docOf, drawIcon } from './settings';
+import { docOf, newEl, drawIcon } from './settings';
 import { dailySideWith, dailyDateOfWith, type DailySide } from './daily';
 import { contextHostWith, contextPartWith, mainWin, type ContextPartSpec, type ContextPartHandle } from './context';
 import { avatarShapeIn, avatarSrc, avatarRadius } from './avatar';
@@ -49,7 +49,7 @@ export * from './fresh';
 export * from './avatar';
 export * from './update-guard';
 
-export const kitVersion = '1.14.0';
+export const kitVersion = '1.15.0';
 
 /** Where an ICOR for Life vault keeps its structure. */
 export const SCHEMA_PATH = '_System/schema.json';
@@ -549,7 +549,7 @@ export interface TypeBadgeOptions {
 export function typeBadge(el: HTMLElement, o: TypeBadgeOptions): HTMLElement {
   const schema = o.schema ?? (o.app ? schemaOf(o.app) : defaultSchema());
   const look = typeBadgeLook(schema, o.type, o.size ?? 28);
-  const b = docOf(el).createElement('span');
+  const b = newEl(el, 'span');
   const cls = ['ik-badge', `ik-badge--${look.size}`];
   if (!look.ink) cls.push('is-neutral');
   if (o.state === 'lit' || o.state === 'quiet') cls.push(`is-${o.state}`);
@@ -599,7 +599,7 @@ export function objectAvatar(el: HTMLElement, o: ObjectAvatarOptions): HTMLEleme
   const src = shape ? avatarSrc(o.app, o.file) : null;
   if (!shape || !src) return badge();
   const doc = docOf(el);
-  const box = doc.createElement('span');
+  const box = newEl(doc, 'span');
   box.className = ['ik-avatar', `is-${shape}`, o.cls ?? ''].filter(Boolean).join(' ');
   box.style.setProperty('--ik-avatar-size', `${size}px`);
   if (shape === 'square') box.style.setProperty('--ik-avatar-radius', `${avatarRadius(size)}px`);
@@ -607,14 +607,14 @@ export function objectAvatar(el: HTMLElement, o: ObjectAvatarOptions): HTMLEleme
   const name = typeof o.label === 'string' ? o.label : '';
   if (o.label === false || !name) box.setAttribute('aria-hidden', 'true');
   else { box.setAttribute('role', 'img'); box.setAttribute('aria-label', name); }
-  const img = doc.createElement('img');
+  const img = newEl(doc, 'img');
   img.alt = '';
   img.draggable = false;
   img.decoding = 'async';
   img.src = src;
   img.addEventListener('error', () => {
     // the picture is gone or unreadable: the type badge in its place
-    const holder = doc.createElement('span');
+    const holder = newEl(doc, 'span');
     box.replaceWith(holder);
     const b = typeBadge(holder, { type, size, schema, state: o.state, label: o.label === false ? false : undefined, cls: o.cls });
     holder.replaceWith(b);

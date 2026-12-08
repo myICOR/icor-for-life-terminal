@@ -1,6 +1,6 @@
 {
   "name": "icor-for-life-terminal",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Run a real terminal inside your vault, your login shell in a tab or a split, with a one-command launcher for Claude Code in the vault folder. Part of the ICOR for Life suite. Works best with the free ICOR for Life folder from myicor.com.",
   "license": "PolyForm-Shield-1.0.0",
