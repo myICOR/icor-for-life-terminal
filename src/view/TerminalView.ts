@@ -434,7 +434,7 @@ export class TerminalView extends ItemView {
     this.state.launch = launch;
     this.refreshHeader();
 
-    if (restored && launch === 'claude') {
+    if (restored && (launch === 'claude' || profile.command.trim() || profile.args.some((arg) => arg !== '-l') || Object.keys(profile.env).length)) {
       /* Nothing with a runtime starts on its own after a reload. A resumed
          Claude session runs the vault's own hooks, and that is the user's
          click, not Obsidian's restore. Shells relaunch, like any terminal. */
@@ -445,8 +445,8 @@ export class TerminalView extends ItemView {
       };
       refs.notice.show(
         'Restored after a reload',
-        `This pane was running Claude Code in ${cwd}${id ? ` on session ${id}` : ''}. It does not start on its own; resume it when you are ready.`,
-        'Resume Claude Code',
+        launch === 'shell' ? 'This profile sets a command, arguments or environment. Start it when you are ready.' : `This pane was running Claude Code in ${cwd}${id ? ` on session ${id}` : ''}. It does not start on its own; resume it when you are ready.`,
+        launch === 'shell' ? 'Start profile' : 'Resume Claude Code',
       );
       return;
     }
