@@ -38,7 +38,8 @@ jobs:
       - name: Build the tagged source
         run: |
           if [ -f package.json ] && node -e "process.exit(require('./package.json').scripts?.build ? 0 : 1)"; then
-            npm ci --no-audit --no-fund
+            # A build with no dependencies (a theme) may have no lock file: nothing to install then.
+            if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; fi
             npm run build
           else
             echo "No build script: the committed files are the release."

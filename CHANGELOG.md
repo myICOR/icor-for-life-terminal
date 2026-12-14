@@ -2,6 +2,10 @@
 
 All notable changes to ICOR Terminal. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.0.2] - 2026-12-14
+
+- A restored pane waits for you to start a profile with a custom command, arguments or environment.
+
 ## [2.0.1] - 2026-12-08
 
 - ICOR kit 1.15.0: clean for the directory's source and CSS scan (Obsidian's createEl, no unnecessary type assertions, no text-decoration-color, clip-path, column-gap or :has in the settings look); nothing behaves differently
